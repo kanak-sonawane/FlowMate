@@ -1,4 +1,3 @@
-// src/components/ResourcesHub.tsx
 "use client";
 import { useState } from "react";
 import { useTheme } from "../utils/ThemeContext";
@@ -13,67 +12,86 @@ type Resource = {
 
 const resources: Resource[] = [
   {
-    title: "Understanding PCOS",
-    description: "Comprehensive guide to Polycystic Ovary Syndrome symptoms, diagnosis, and management",
+    title: "Polycystic Ovary Syndrome (PCOS) — WHO",
+    description:
+      "WHO factsheet on PCOS: causes, symptoms (including irregular periods), and recommended management.",
     type: "article",
-    url: "#",
-    category: "Medical Conditions"
+    url: "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome",
+    category: "PCOS / PCOD",
   },
   {
-    title: "Endometriosis Facts Sheet",
-    description: "Essential information about endometriosis from medical experts",
-    type: "download",
-    category: "Medical Conditions"
-  },
-  {
-    title: "Period Tracking Template",
-    description: "Printable monthly period tracking chart to monitor your cycle",
-    type: "download",
-    category: "Tools"
-  },
-  {
-    title: "Menstrual Cup Guide",
-    description: "Complete guide to choosing, using, and caring for menstrual cups",
+    title: "PCOS — Diagnosis & Treatment (Mayo Clinic)",
+    description:
+      "Authoritative overview of PCOS symptoms, diagnosis, and treatment options from Mayo Clinic.",
     type: "article",
-    url: "#",
-    category: "Products"
+    url: "https://www.mayoclinic.org/diseases-conditions/pcos/diagnosis-treatment/drc-20353443",
+    category: "PCOS / PCOD",
   },
   {
-    title: "Gynecologist Visit Checklist",
-    description: "Questions to ask and what to expect during your appointment",
-    type: "download",
-    category: "Healthcare"
-  },
-  {
-    title: "Birth Control Options Comparison",
-    description: "Detailed comparison of different contraceptive methods",
+    title: "Periods (NHS UK)",
+    description:
+      "Clear, patient-friendly guide to menstrual cycles, normal patterns, and when to seek help.",
     type: "article",
-    url: "#",
-    category: "Contraception"
+    url: "https://www.nhs.uk/conditions/periods/",
+    category: "Menstrual Health",
   },
   {
-    title: "Emergency Contraception Guide",
-    description: "What you need to know about emergency contraception options",
+    title: "Menstrual Cycle — Overview (Cleveland Clinic)",
+    description:
+      "Clinical overview of the menstrual cycle phases, normal ranges, and when cycles are irregular.",
     type: "article",
-    url: "#",
-    category: "Contraception"
+    url: "https://my.clevelandclinic.org/health/articles/10132-menstrual-cycle",
+    category: "Menstrual Health",
   },
   {
-    title: "Reproductive Health Glossary",
-    description: "Dictionary of important reproductive health terms",
+    title: "Menstrual Cycle — Overview (Johns Hopkins Medicine)",
+    description:
+      "Explanation of the menstrual cycle phases, what’s normal, and common cycle-related concerns.",
+    type: "article",
+    url: "https://www.hopkinsmedicine.org/health/wellness-and-prevention/menstrual-cycle-an-overview",
+    category: "Menstrual Health",
+  },
+  {
+    title: "PCOS & Related Health (CDC overview)",
+    description:
+      "CDC information about PCOS and related health concerns (focus: menstrual irregularities & management).",
+    type: "article",
+    url: "https://www.cdc.gov/diabetes/risk-factors/pcos-polycystic-ovary-syndrome.html",
+    category: "PCOS / PCOD",
+  },
+  {
+    title: "Menstrual Hygiene & Education (UNICEF)",
+    description:
+      "UNICEF resources on menstrual health and hygiene, education and global programs (non-commercial).",
+    type: "article",
+    url: "https://www.unicef.org/wash/menstrual-hygiene",
+    category: "Education",
+  },
+  {
+    title: "Period / Menstrual Cycle Tracker (Vertex42)",
+    description:
+      "Free downloadable period tracker templates (Excel / printable) to log cycle length and flow.",
     type: "tool",
-    category: "Education"
+    url: "https://www.vertex42.com/calendars/menstrual-cycle-calendar.html",
+    category: "Tools",
   },
   {
-    title: "Find Healthcare Providers",
-    description: "Directory of reproductive health specialists in your area",
-    type: "external",
-    url: "#",
-    category: "Healthcare"
-  }
+    title: "Understanding Irregular Periods (Johns Hopkins)",
+    description:
+      "What causes irregular periods and when to consult a healthcare provider — symptoms focused.",
+    type: "article",
+    url: "https://www.hopkinsmedicine.org/health/conditions-and-diseases/irregular-periods",
+    category: "Menstrual Health",
+  },
 ];
 
-const categories = ["All", "Medical Conditions", "Tools", "Products", "Healthcare", "Contraception", "Education"];
+const categories = [
+  "All",
+  "PCOS / PCOD",
+  "Menstrual Health",
+  "Tools",
+  "Education",
+];
 
 const themeStyles = {
   pink: {
@@ -81,22 +99,22 @@ const themeStyles = {
     secondary: "bg-pink-100",
     text: "text-pink-600",
     border: "border-pink-200",
-    hover: "hover:bg-pink-50"
+    hover: "hover:bg-pink-50",
   },
   lavender: {
     primary: "bg-purple-500",
     secondary: "bg-purple-100",
     text: "text-purple-600",
     border: "border-purple-200",
-    hover: "hover:bg-purple-50"
+    hover: "hover:bg-purple-50",
   },
   red: {
     primary: "bg-red-500",
     secondary: "bg-red-100",
     text: "text-red-600",
     border: "border-red-200",
-    hover: "hover:bg-red-50"
-  }
+    hover: "hover:bg-red-50",
+  },
 };
 
 const getResourceIcon = (type: string) => {
@@ -143,12 +161,21 @@ export default function ResourcesHub() {
   const { theme } = useTheme();
   const styles = themeStyles[theme as keyof typeof themeStyles] || themeStyles.pink;
 
-  const filteredResources = resources.filter(resource => {
+  const filteredResources = resources.filter((resource) => {
     const matchesCategory = selectedCategory === "All" || resource.category === selectedCategory;
-    const matchesSearch = resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         resource.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch =
+      resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      resource.description.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+
+  const handleVisit = (url?: string) => {
+    if (url) {
+      window.open(url, "_blank");
+    } else {
+      alert("Link not available.");
+    }
+  };
 
   return (
     <div className="w-full max-w-7xl mx-auto">
@@ -160,10 +187,10 @@ export default function ResourcesHub() {
           </svg>
         </div>
         <h1 className={`text-4xl font-bold ${styles.text} mb-2`}>Resource Library</h1>
-        <p className="text-gray-600 text-lg">Educational materials, tools, and expert resources for reproductive health</p>
+        <p className="text-gray-600 text-lg">Trusted articles, tools, and links for menstrual health & PCOS</p>
       </div>
 
-      {/* Search and Filter */}
+      {/* Search + Filter */}
       <div className="mb-8 space-y-4">
         <div className="max-w-md mx-auto">
           <input
@@ -174,7 +201,7 @@ export default function ResourcesHub() {
             className="w-full px-4 py-3 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-current bg-white shadow-sm"
           />
         </div>
-        
+
         <div className="flex flex-wrap justify-center gap-2">
           {categories.map((category) => (
             <button
@@ -192,41 +219,27 @@ export default function ResourcesHub() {
         </div>
       </div>
 
-      {/* Resources Grid */}
+      {/* Resource Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredResources.map((resource, index) => (
-          <div
-            key={index}
-            className="bg-white rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all duration-200 overflow-hidden group"
-          >
+          <div key={index} className="bg-white rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all duration-200 overflow-hidden group">
             <div className="p-6">
               <div className="flex items-start justify-between mb-3">
                 <div className={`p-2 ${styles.secondary} rounded-lg`}>
-                  <div className={styles.text}>
-                    {getResourceIcon(resource.type)}
-                  </div>
+                  <div className={styles.text}>{getResourceIcon(resource.type)}</div>
                 </div>
-                <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
-                  {resource.type.toUpperCase()}
-                </span>
+                <span className="text-xs font-medium text-gray-500 bg-gray-100 px-2 py-1 rounded-full">{resource.type.toUpperCase()}</span>
               </div>
-              
-              <h3 className="font-bold text-lg text-gray-900 mb-2 group-hover:text-current transition-colors">
-                {resource.title}
-              </h3>
-              
-              <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                {resource.description}
-              </p>
-              
+
+              <h3 className="font-bold text-lg text-gray-900 mb-2 group-hover:text-current transition-colors">{resource.title}</h3>
+
+              <p className="text-gray-600 text-sm leading-relaxed mb-4">{resource.description}</p>
+
               <div className="flex items-center justify-between">
-                <span className={`text-xs font-medium ${styles.text} bg-current bg-opacity-10 px-2 py-1 rounded`}>
-                  {resource.category}
-                </span>
-                
-                <button className={`flex items-center gap-1 text-sm font-medium ${styles.text} hover:underline`}>
-                  {resource.type === "download" ? "Download" : 
-                   resource.type === "external" ? "Visit" : "Read"}
+                <span className={`text-xs font-medium ${styles.text} bg-current bg-opacity-10 px-2 py-1 rounded`}>{resource.category}</span>
+
+                <button onClick={() => handleVisit(resource.url)} className={`flex items-center gap-1 text-sm font-medium ${styles.text} hover:underline`}>
+                  Visit
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
@@ -251,9 +264,7 @@ export default function ResourcesHub() {
       )}
 
       {/* Stats */}
-      <div className="mt-12 text-center text-gray-500 text-sm">
-        Showing {filteredResources.length} of {resources.length} resources
-      </div>
+      <div className="mt-12 text-center text-gray-500 text-sm">Showing {filteredResources.length} of {resources.length} resources</div>
     </div>
   );
 }

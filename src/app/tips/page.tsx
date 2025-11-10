@@ -1,3 +1,6 @@
+//FILE 2: app/tips/page.tsx
+// ============================================================
+
 "use client";
 import Tips from "@/components/Tips";
 import { useTheme } from "@/utils/ThemeContext";
@@ -14,10 +17,15 @@ export default function TipsPage() {
 
   return (
     <main
-      className={`min-h-screen bg-gradient-to-b ${bg} p-6 flex flex-col items-center transition-colors duration-700`}
+      className={`min-h-screen bg-gradient-to-br ${bg} transition-colors duration-700`}
     >
-      <h1 className={`text-4xl font-bold mb-8 ${text}`}>💡 Tips</h1>
-      <div className="w-full max-w-3xl">
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        <div className="text-center mb-8">
+          <h1 className={`text-5xl font-bold ${text} mb-2`}>💡 Tips & Insights</h1>
+          <p className="text-gray-600 text-lg">
+            Empowering knowledge for your wellness journey
+          </p>
+        </div>
         <Tips />
       </div>
     </main>
